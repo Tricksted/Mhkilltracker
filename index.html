@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#20251f">
+<title>Sunbreak Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#151915;--panel:#222922;--line:#394339;--text:#f0f3ec;--muted:#aab5a5;--accent:#a6c77b;--danger:#e18b80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 50px}.hero{padding:20px 0 12px}.eyebrow{color:var(--accent);font-size:.75rem;letter-spacing:.15em;font-weight:700}
+h1{font-size:clamp(1.8rem,7vw,2.7rem);margin:.25rem 0}.sub,.muted{color:var(--muted)}h2{font-size:1.15rem;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 24px}.stat,.panel,.item{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px}
+.stat strong{display:block;font-size:2rem;color:var(--accent)}.stat span{font-size:.85rem;color:var(--muted)}
+section{margin:22px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;color:var(--muted);font-size:.86rem;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#171d17;color:var(--text);font:inherit}
+textarea{resize:vertical;min-height:72px}button,.filebtn{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:#172014;font-weight:700;font:inherit;cursor:pointer}
+button.secondary,.filebtn{background:#354034;color:var(--text);border:1px solid var(--line)}button.danger{background:transparent;color:var(--danger);border:1px solid #75463f;padding:7px 10px;font-size:.85rem}
+.full{width:100%;margin-top:14px}.item{margin:9px 0}.itemtop{display:flex;justify-content:space-between;gap:12px;align-items:center}.pill{color:var(--accent);font-weight:700}.item small{color:var(--muted)}.item p{margin:8px 0 0;white-space:pre-wrap}
+.progress{height:9px;background:#111711;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.empty{padding:18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+footer{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:28px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.itemtop{align-items:flex-start}}
+</style>
+</head>
+<body><main>
+<header class="hero"><div class="eyebrow">DIÁRIO DE CAÇADAS</div><h1>MONSTER HUNTER<br>SUNBREAK TRACKER</h1><div class="sub">Registre seus abates. Acompanhe suas metas.</div></header>
+<div class="stats"><div class="stat"><strong id="total">0</strong><span>Abates registrados</span></div><div class="stat"><strong id="count">0</strong><span>Registros de caçada</span></div></div>
+
+<section class="panel">
+<h2>Registrar caçada</h2>
+<form id="huntForm">
+<label for="monster">Monstro</label><input id="monster" required maxlength="70" placeholder="Ex.: Malzeno">
+<div class="grid">
+<div><label for="quantity">Quantidade de abates</label><input id="quantity" type="number" min="1" step="1" value="1" required></div>
+<div><label for="date">Data</label><input id="date" type="date" required></div>
+</div>
+<label for="weapon">Arma utilizada</label><select id="weapon">
+<option>Espada Grande</option><option>Lâmina Dínamo</option><option>Glaive Inseto</option><option>Espada Longa</option><option>Espadas Duplas</option><option>Espada e Escudo</option><option>Lança</option><option>Lança-Arma</option><option>Martelo</option><option>Fuzilarco Pesado</option><option>Fuzilarco Leve</option><option>Arco</option><option>Outro</option>
+</select>
+<label for="notes">Observações (opcional)</label><textarea id="notes" maxlength="500" placeholder="Drops, dificuldade, tempo de caçada..."></textarea>
+<button class="full" type="submit">+ Registrar abate</button>
+</form></section>
+
+<section><h2>Metas</h2><div class="panel">
+<form id="goalForm"><label for="goalMonster">Monstro</label><input id="goalMonster" required maxlength="70" placeholder="Ex.: Primordial Malzeno">
+<label for="goalTarget">Meta de abates</label><input id="goalTarget" type="number" min="1" step="1" value="10" required>
+<button class="full" type="submit">Adicionar meta</button></form></div><div id="goals"></div></section>
+
+<section><h2>Histórico de caçadas</h2><div id="history"></div></section>
+<section><h2>Backup dos dados</h2><div class="panel"><p class="muted">Se trocar de celular ou navegador, exporte um backup e importe-o depois para recuperar seus registros e metas.</p><div class="actions"><button class="secondary" id="export">Exportar backup</button><label class="filebtn" for="importFile">Importar backup</label><input id="importFile" type="file" accept="application/json" hidden></div></div></section>
+<footer>Os dados são salvos neste dispositivo e neste navegador. Não há conta nem sincronização automática. Use “Exportar backup” para guardar uma cópia.</footer>
+</main>
+<script src="app.js"></script>
+</body></html>

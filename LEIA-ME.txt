@@ -1,0 +1,15 @@
+MONSTER HUNTER SUNBREAK TRACKER
+
+COMO INSTALAR NO ANDROID
+1. Publique os arquivos desta pasta em um serviço de hospedagem HTTPS estática, por exemplo GitHub Pages.
+2. Abra o endereço HTTPS publicado no Chrome do Android.
+3. No menu do Chrome, escolha "Instalar app" ou "Adicionar à tela inicial".
+4. Abra pelo ícone criado.
+
+DADOS E PRIVACIDADE
+- Os registros e metas são guardados localmente no navegador/dispositivo (localStorage).
+- Não existe conta, servidor de dados ou sincronização entre aparelhos.
+- Use Backup dos dados > Exportar backup para guardar uma cópia JSON.
+- Para restaurar, use Importar backup.
+
+Para o modo offline funcionar, abra o app uma vez com internet depois de publicar.
